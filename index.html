@@ -1,5 +1,73 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><title>sky</title></head>
-<body><h1>sky</h1></body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>滚动的天空 · 音乐关卡</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <div id="hud">
+    <span class="stat">分数 <b id="score">0</b></span>
+    <span class="stat">💎 <b id="gems">0</b></span>
+    <span id="hearts">♥♥♥</span>
+    <span id="section-name">Intro</span>
+    <span class="stat">🎵 130 BPM</span>
+  </div>
+  <div id="progress-wrap">
+    <div id="progress-bar"></div>
+    <span id="progress-time">0:00 / 4:04</span>
+  </div>
+  <canvas id="game"></canvas>
+  <div id="flash"></div>
+  <div id="notice"></div>
+
+  <div id="touch-controls">
+    <button id="btn-left" aria-label="左移">◀</button>
+    <button id="btn-jump" aria-label="跳跃">▲ 跳跃</button>
+    <button id="btn-right" aria-label="右移">▶</button>
+  </div>
+
+  <div class="overlay" id="start-screen">
+    <div class="panel">
+      <h1>滚动的天空</h1>
+      <p>🎵 音乐关卡 · 以你的音乐为基准</p>
+      <div class="music-info">
+        时长 4:04 · 约 130 BPM · 每 0.46 秒一个节拍<br>
+        障碍物全部踩在节拍上生成：Intro → Build → Main A → Breakdown → Main B → Outro
+      </div>
+      <p>🔵 水晶球自动向前滚动，别掉下去、别撞上！<br>3 条命，检查点在每个段落开头，撞了从检查点附近继续。</p>
+      <div class="controls">
+        ⌨️ ← / → 或 A / D：换道 &nbsp;·&nbsp; 空格 / ↑：跳跃<br>
+        👆 手机：左右滑动换道，点屏幕跳跃<br>
+        ⏸ P：暂停 &nbsp;·&nbsp; R：重开
+      </div>
+      <p id="audio-status">正在加载音乐 music.mp3 …</p>
+      <button class="big-btn" id="btn-start">▶ 开始游戏</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="pause-screen">
+    <div class="panel">
+      <h2>⏸ 已暂停</h2>
+      <p>音乐已暂停，回来继续滚！</p>
+      <button class="big-btn" id="btn-resume">继续</button>
+      <button class="big-btn secondary" id="btn-restart2">重开</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="end-screen">
+    <div class="panel">
+      <h2 id="end-title">游戏结束</h2>
+      <div id="result-stats"></div>
+      <button class="big-btn" id="btn-retry">↻ 重新开始</button>
+      <button class="big-btn secondary hidden" id="btn-checkpoint">从检查点继续</button>
+    </div>
+  </div>
+</div>
+
+<audio id="music" src="music.mp3" preload="auto"></audio>
+<script src="game.js"></script>
+</body>
 </html>
