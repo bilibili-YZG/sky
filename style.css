@@ -5,48 +5,54 @@ body {
   color: #eaf6ff; user-select: none; -webkit-user-select: none;
   touch-action: none;
 }
-#game-wrap {
-  position: fixed; inset: 0; display: flex; flex-direction: column;
-  background: radial-gradient(ellipse at 50% 0%, #16205e 0%, #0a0f33 45%, #050514 100%);
-}
+#game-wrap { position: fixed; inset: 0; background: #050514; overflow: hidden; }
+#game-wrap canvas { position: absolute; inset: 0; display: block; touch-action: none; }
+
+/* Minimal Rolling Sky HUD: score / progress / gems only */
 #hud {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 8px 14px; gap: 8px; z-index: 5;
-  background: rgba(5, 8, 30, .55); border-bottom: 1px solid rgba(90, 200, 255, .25);
-  font-size: 14px; flex-wrap: wrap;
+  padding: 10px 16px; font-size: 16px; font-weight: bold;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8); pointer-events: none;
 }
 #hud .stat b { color: #7dd8ff; }
-#hearts { color: #ff5d7a; letter-spacing: 2px; font-size: 17px; }
-#section-name {
-  color: #ffd76a; font-weight: bold; padding: 2px 10px;
-  border: 1px solid rgba(255, 215, 106, .5); border-radius: 20px; white-space: nowrap;
+#progress-label { color: #fff; font-size: 18px; }
+#progress-wrap {
+  position: absolute; top: 0; left: 0; right: 0; height: 5px; z-index: 6;
+  background: rgba(255,255,255,.14);
 }
-#progress-wrap { height: 8px; background: rgba(255,255,255,.12); position: relative; z-index: 5; }
 #progress-bar {
   height: 100%; width: 0%;
   background: linear-gradient(90deg, #3ec5ff, #7b7cff, #ff7ad9);
-  box-shadow: 0 0 10px #3ec5ff; transition: width .2s linear;
+  box-shadow: 0 0 10px #3ec5ff;
 }
-#progress-time {
-  position: absolute; right: 10px; top: -19px; font-size: 11px; color: #9fd8ff;
-  background: rgba(5,8,30,.7); padding: 1px 6px; border-radius: 8px;
+#section-toast {
+  position: absolute; top: 54px; left: 50%; transform: translateX(-50%);
+  z-index: 5; font-size: 20px; font-weight: bold; letter-spacing: 4px;
+  color: #ffd76a; text-shadow: 0 0 16px rgba(255,215,106,.8), 0 2px 6px rgba(0,0,0,.8);
+  opacity: 0; transition: opacity .4s; pointer-events: none; white-space: nowrap;
 }
-#game { flex: 1; width: 100%; display: block; touch-action: none; }
+#section-toast.show { opacity: 1; }
+#notice {
+  position: absolute; top: 92px; left: 50%; transform: translateX(-50%);
+  background: rgba(255, 180, 60, .92); color: #201300; font-size: 13px;
+  padding: 6px 14px; border-radius: 20px; z-index: 8; display: none; white-space: nowrap;
+}
 #touch-controls {
-  display: flex; justify-content: space-between; gap: 10px;
-  padding: 10px 14px 14px; z-index: 5;
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+  display: flex; justify-content: space-between; gap: 10px; padding: 10px 14px 16px;
 }
 #touch-controls button {
-  flex: 1; padding: 14px 0; font-size: 22px; border-radius: 14px;
-  border: 1px solid rgba(125, 216, 255, .5); background: rgba(20, 40, 90, .6);
+  flex: 1; padding: 16px 0; font-size: 24px; border-radius: 16px;
+  border: 1px solid rgba(125, 216, 255, .5); background: rgba(20, 40, 90, .45);
   color: #cfefff; cursor: pointer;
 }
 #touch-controls button:active { background: rgba(62, 197, 255, .5); }
-#btn-jump { flex: 1.4 !important; background: rgba(62, 197, 255, .35) !important; }
+#btn-jump { flex: 1.4 !important; background: rgba(62, 197, 255, .3) !important; }
 .overlay {
   position: absolute; inset: 0; z-index: 10; display: flex;
   align-items: center; justify-content: center;
-  background: rgba(3, 5, 20, .72); backdrop-filter: blur(3px); padding: 20px;
+  background: rgba(3, 5, 20, .68); backdrop-filter: blur(3px); padding: 20px;
 }
 .overlay.hidden { display: none; }
 .panel {
@@ -81,17 +87,7 @@ body {
 .big-btn:active { transform: scale(.97); }
 #result-stats { font-size: 16px; line-height: 2; }
 #result-stats b { color: #ffd76a; }
-#notice {
-  position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
-  background: rgba(255, 180, 60, .9); color: #201300; font-size: 13px;
-  padding: 6px 14px; border-radius: 20px; z-index: 8; display: none;
-}
-#flash {
-  position: absolute; inset: 0; pointer-events: none; z-index: 6;
-  background: rgba(255, 40, 70, 0); transition: background .1s;
-}
 @media (max-width: 600px) {
   .panel h1 { font-size: 25px; }
-  #hud { font-size: 12px; padding: 6px 8px; }
-  #section-name { padding: 1px 7px; }
+  #hud { font-size: 14px; }
 }

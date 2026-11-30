@@ -8,50 +8,41 @@
 </head>
 <body>
 <div id="game-wrap">
+  <!-- Minimal Rolling Sky HUD: score / progress / gems only -->
   <div id="hud">
     <span class="stat">分数 <b id="score">0</b></span>
+    <span class="stat" id="progress-label">0%</span>
     <span class="stat">💎 <b id="gems">0</b></span>
-    <span id="hearts">♥♥♥</span>
-    <span id="section-name">Intro</span>
-    <span class="stat">🎵 130 BPM</span>
   </div>
-  <div id="progress-wrap">
-    <div id="progress-bar"></div>
-    <span id="progress-time">0:00 / 4:04</span>
-  </div>
-  <canvas id="game"></canvas>
-  <div id="flash"></div>
+  <div id="progress-wrap"><div id="progress-bar"></div></div>
+  <div id="section-toast"></div>
   <div id="notice"></div>
 
   <div id="touch-controls">
-    <button id="btn-left" aria-label="左移">◀</button>
-    <button id="btn-jump" aria-label="跳跃">▲ 跳跃</button>
-    <button id="btn-right" aria-label="右移">▶</button>
+    <button id="btn-left" aria-label="向左滑">◀</button>
+    <button id="btn-jump" aria-label="跳跃">▲</button>
+    <button id="btn-right" aria-label="向右滑">▶</button>
   </div>
 
   <div class="overlay" id="start-screen">
     <div class="panel">
       <h1>滚动的天空</h1>
       <p>🎵 音乐关卡 · 以你的音乐为基准</p>
-      <div class="music-info">
-        时长 4:04 · 约 130 BPM · 每 0.46 秒一个节拍<br>
-        障碍物全部踩在节拍上生成：Intro → Build → Main A → Breakdown → Main B → Outro
-      </div>
-      <p>🔵 水晶球自动向前滚动，别掉下去、别撞上！<br>3 条命，检查点在每个段落开头，撞了从检查点附近继续。</p>
+      <div class="music-info">时长 4:04 · 约 130 BPM · 每 0.46 秒一个节拍<br>障碍全部踩在节拍上生成</div>
+      <p>🔵 水晶球自动向前滚，一碰到机关就失败！<br>按住 ← → 自由左右滑动，踩到发光跳板会自动弹起。</p>
       <div class="controls">
-        ⌨️ ← / → 或 A / D：换道 &nbsp;·&nbsp; 空格 / ↑：跳跃<br>
-        👆 手机：左右滑动换道，点屏幕跳跃<br>
-        ⏸ P：暂停 &nbsp;·&nbsp; R：重开
+        ⌨️ 按住 ← / → 或 A / D：自由左右移动<br>
+        空格 / ↑ / 点屏幕：跳跃 &nbsp;·&nbsp; P：暂停 &nbsp;·&nbsp; R：重开<br>
+        👆 手机：按住屏幕左右拖动移动，轻点跳跃
       </div>
       <p id="audio-status">正在加载音乐 music.mp3 …</p>
-      <button class="big-btn" id="btn-start">▶ 开始游戏</button>
+      <button class="big-btn" id="btn-start">▶ 点击开始</button>
     </div>
   </div>
 
   <div class="overlay hidden" id="pause-screen">
     <div class="panel">
       <h2>⏸ 已暂停</h2>
-      <p>音乐已暂停，回来继续滚！</p>
       <button class="big-btn" id="btn-resume">继续</button>
       <button class="big-btn secondary" id="btn-restart2">重开</button>
     </div>
@@ -68,6 +59,7 @@
 </div>
 
 <audio id="music" src="music.mp3" preload="auto"></audio>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
